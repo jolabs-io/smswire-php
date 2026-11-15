@@ -85,6 +85,20 @@ $sms->schedules->list();
 $sms->schedules->delete($schedule['id']);
 ```
 
+## Contact groups
+
+Groups belong to the workspace, so every project's key sees the same ones. With `keywords`, someone who texts exactly one of them to a workspace phone joins the group (and gets `join_reply` once); your webhook hears `group.joined`.
+
+```php
+$group = $sms->groups->create(['name' => 'Promo', 'keywords' => ['A2'], 'join_reply' => "You're in! Reply STOP to opt out."]);
+$sms->groups->addMembers($group['id'], [['phone' => '+251911234567', 'name' => 'Abebe']]);
+foreach ($sms->groups->listAllMembers($group['id']) as $member) {
+    echo $member['phone'], ' ', $member['source'], "\n";
+}
+$sms->messages->sendBulk(['group_ids' => [$group['id']], 'body' => 'Hi {{name|there}}, 20% off today']);
+$sms->groups->removeMember($group['id'], '+251911234567');
+```
+
 ## Webhooks
 
 Status updates (`message.status`) and replies (`message.received`) are POSTed to the project's webhook URL, signed with `X-SMSWire-Signature`. Verify the **raw** body:

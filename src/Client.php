@@ -10,6 +10,7 @@ use InvalidArgumentException;
 use SMSWire\Http\Transport;
 use SMSWire\Resources\Messages;
 use SMSWire\Resources\Otp;
+use SMSWire\Resources\Groups;
 use SMSWire\Resources\Schedules;
 
 /**
@@ -26,6 +27,7 @@ final class Client
     public readonly Messages $messages;
     public readonly Otp $otp;
     public readonly Schedules $schedules;
+    public readonly Groups $groups;
     private readonly ?string $webhookSecret;
 
     /**
@@ -64,6 +66,7 @@ final class Client
         $this->messages = new Messages($transport, $p . '/messages');
         $this->otp = new Otp($transport, $p . '/otp');
         $this->schedules = new Schedules($transport, $p . '/schedules');
+        $this->groups = new Groups($transport, $p . '/groups');
         $this->webhookSecret = $options['webhook_secret'] ?? self::env('SMSWIRE_WEBHOOK_SECRET');
     }
 

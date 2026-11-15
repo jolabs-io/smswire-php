@@ -6,7 +6,7 @@ namespace SMSWire;
 
 use SMSWire\Exception\SignatureException;
 
-/** Verifies the webhooks SMSWire POSTs (message.status, message.received, alert.*). */
+/** Verifies the webhooks SMSWire POSTs (message.status, message.received, group.joined, alert.*). */
 final class Webhook
 {
     /** The header the signature arrives in. */

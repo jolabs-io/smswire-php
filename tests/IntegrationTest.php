@@ -116,6 +116,29 @@ final class IntegrationTest extends TestCase
         $this->assertSame('already_used', self::$sms->otp->verify($otp['id'], $code)['reason']);
     }
 
+    public function testManagesAContactGroupAndSendsToIt(): void
+    {
+        $group = self::$sms->groups->create(['name' => 'PHP promo', 'keywords' => ['JOINPHP'], 'join_reply' => 'Welcome']);
+        $this->assertSame(['PHP promo', 0, ['JOINPHP'], 'Welcome'], [$group['name'], $group['size'], $group['keywords'], $group['join_reply']]);
+        $added = self::$sms->groups->addMembers($group['id'], [['phone' => '+251911000401', 'name' => 'Ada'], ['phone' => 'nope'], ['phone' => '+251911000402']]);
+        $this->assertSame(['added' => 2, 'already' => 0, 'invalid' => [['index' => 1, 'phone' => 'nope']]], $added);
+        $phones = array_column(iterator_to_array(self::$sms->groups->listAllMembers($group['id'], ['limit' => 1]), false), 'phone');
+        sort($phones);
+        $this->assertSame(['+251911000401', '+251911000402'], $phones);
+        $this->assertSame(2, self::$sms->messages->sendBulk(['group_ids' => [$group['id']], 'body' => 'Hi {{name|there}}'])['accepted']);
+        $this->assertSame([], self::$sms->groups->update($group['id'], ['keywords' => []])['keywords']);
+        self::$sms->groups->removeMember($group['id'], '+251911000401');
+        $this->assertSame(1, self::$sms->groups->get($group['id'])['size']);
+        $this->assertContains($group['id'], array_column(self::$sms->groups->list()['data'], 'id'));
+        self::$sms->groups->delete($group['id']);
+        try {
+            self::$sms->groups->get($group['id']);
+            $this->fail('expected a 404');
+        } catch (ApiException $e) {
+            $this->assertSame(404, $e->status);
+        }
+    }
+
     public function testManagesARecurringSend(): void
     {
         $created = self::$sms->schedules->create(['name' => 'Weekly', 'cron' => '0 9 * * 1', 'timezone' => 'Africa/Addis_Ababa', 'to' => '+251911234567', 'body' => 'Weekly report']);

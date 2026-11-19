@@ -18,6 +18,7 @@ final class SMSWireMessage
     public array $tags = [];
     /** @var array<string, mixed> */
     public array $metadata = [];
+    public ?string $from = null;
     public ?string $phone = null;
     public ?int $sim = null;
     public ?DateTimeInterface $sendAt = null;
@@ -89,6 +90,13 @@ final class SMSWireMessage
         return $this;
     }
 
+    /** Send from the SIM with this name (its label, or its number). */
+    public function from(string $name): self
+    {
+        $this->from = $name;
+        return $this;
+    }
+
     /** Send only from this phone (its id from the project status). */
     public function phone(string $id): self
     {
@@ -125,6 +133,7 @@ final class SMSWireMessage
             'type' => $this->type,
             'tags' => $this->tags ?: null,
             'metadata' => $this->metadata ?: null,
+            'from' => $this->from,
             'phone' => $this->phone,
             'sim' => $this->sim,
             'send_at' => $this->sendAt,

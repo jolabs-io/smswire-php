@@ -16,8 +16,9 @@ final class Messages
     }
 
     /**
-     * Queues one SMS: ['to' => '+251…', 'body' => '…'] plus optional template, variables, sim, type,
-     * tags, metadata and send_at. A random Idempotency-Key makes the SDK's own retries safe; pass
+     * Queues one SMS: ['to' => '+251…', 'body' => '…'] plus optional template, variables, phone,
+     * sim, type, tags, metadata and send_at. 'phone' sends from one phone only; without it, from
+     * whichever of the project's phones is free. A random Idempotency-Key makes the SDK's own retries safe; pass
      * your own (an order id, say) to make your retries safe too.
      *
      * @param array<string, mixed> $params
@@ -36,6 +37,7 @@ final class Messages
 
     /**
      * Queues a batch: ['messages' => [['to' => …, 'variables' => […]], …], 'body' => …].
+     * Spread over the project's phones unless 'phone' names one; 'rate' is each phone's own.
      * Invalid or opted-out items come back in 'rejected'.
      *
      * @param array<string, mixed> $params

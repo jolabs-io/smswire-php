@@ -99,6 +99,29 @@ $sms->messages->sendBulk(['group_ids' => [$group['id']], 'body' => 'Hi {{name|th
 $sms->groups->removeMember($group['id'], '+251911234567');
 ```
 
+## Campaigns
+
+A campaign is a send with a name: a message, who it goes to, who to leave out, and when. It is made as a
+draft and nothing goes out until you start it, so you can check who it reaches first. Each run is an
+ordinary batch. `marketing` needs `consent` -- that the recipients agreed to hear from you -- and
+`stop_footer` ends every marketing message with your opt-out line, counted in its SMS parts.
+
+```php
+$campaign = $sms->campaigns->create([
+    'name' => 'Weekend sale',
+    'body' => 'Hi {{name|there}}, 20% off this weekend',
+    'type' => 'marketing',
+    'consent' => true,
+    'audience' => ['group_ids' => [$group['id']]],
+    'exclude' => ['recent_days' => 7],
+    'stop_footer' => 'Reply STOP to opt out',
+]);
+$sms->campaigns->preview($campaign['id']);
+$sms->campaigns->send($campaign['id']);
+$results = $sms->campaigns->results($campaign['id']);
+echo $results['delivered'], $results['replies'], $results['opt_outs'];
+```
+
 ## Webhooks
 
 Status updates (`message.status`) and replies (`message.received`) are POSTed to the project's webhook URL, signed with `X-SMSWire-Signature`. Verify the **raw** body:

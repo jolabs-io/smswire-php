@@ -8,6 +8,7 @@ use GuzzleHttp\Client as Guzzle;
 use GuzzleHttp\ClientInterface;
 use InvalidArgumentException;
 use SMSWire\Http\Transport;
+use SMSWire\Resources\Campaigns;
 use SMSWire\Resources\Messages;
 use SMSWire\Resources\Otp;
 use SMSWire\Resources\Groups;
@@ -28,6 +29,7 @@ final class Client
     public readonly Otp $otp;
     public readonly Schedules $schedules;
     public readonly Groups $groups;
+    public readonly Campaigns $campaigns;
     private readonly ?string $webhookSecret;
 
     /**
@@ -67,6 +69,7 @@ final class Client
         $this->otp = new Otp($transport, $p . '/otp');
         $this->schedules = new Schedules($transport, $p . '/schedules');
         $this->groups = new Groups($transport, $p . '/groups');
+        $this->campaigns = new Campaigns($transport, $p . '/campaigns');
         $this->webhookSecret = $options['webhook_secret'] ?? self::env('SMSWIRE_WEBHOOK_SECRET');
     }
 

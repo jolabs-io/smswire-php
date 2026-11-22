@@ -88,7 +88,8 @@ final class Groups
 
     /**
      * Adds people by number: [['phone' => '+251911234567', 'name' => 'Abebe'], …]. New numbers become
-     * contacts; a given name replaces theirs, fields merge.
+     * contacts; a given name replaces theirs, fields merge. A 'language' ('am', 'pt-BR') picks which
+     * of a template's texts reaches them.
      *
      * @param list<array<string, mixed>> $members
      * @return array{added: int, already: int, invalid: list<array{index: int, phone: string}>}

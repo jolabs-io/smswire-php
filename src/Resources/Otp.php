@@ -16,7 +16,7 @@ final class Otp
 
     /**
      * Texts a fresh code: ['to' => '+251…'] plus optional length, ttl, body (with {{code}}),
-     * template, from, phone and sim. Keep the returned 'id' for verify().
+     * template, language, from, phone and sim. Keep the returned 'id' for verify().
      *
      * @param array<string, mixed> $params
      * @return array{id: string, to: string, expires_at: string, message_id: string}

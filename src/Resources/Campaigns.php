@@ -22,7 +22,9 @@ final class Campaigns
     /**
      * ['name' => 'Weekend sale', 'body' => 'Hi {{name|there}}', 'consent' => true,
      *  'audience' => ['group_ids' => ['grp_…']], 'stop_footer' => 'Reply STOP to opt out'].
-     * Marketing needs 'consent' => true; with 'cron' it repeats instead of sending once.
+     * Marketing needs 'consent' => true; with 'cron' it repeats instead of sending once. A
+     * 'template' is copied in with all its languages, so each run reaches people in the one they
+     * read; a 'language' sends every run in that one instead.
      *
      * @param array<string, mixed> $params
      * @return array<string, mixed>

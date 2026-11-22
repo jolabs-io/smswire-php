@@ -17,6 +17,8 @@ final class Schedules
     /**
      * A message (or batch) sent again and again on a cron schedule:
      * ['cron' => '0 9 * * 1', 'timezone' => 'Africa/Addis_Ababa', 'to' => …, 'body' => …].
+     * With a 'template', each run reaches every recipient in the language they read; a 'language'
+     * sends every run in that one instead.
      *
      * @param array<string, mixed> $params
      * @return array<string, mixed>

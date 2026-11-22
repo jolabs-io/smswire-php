@@ -16,8 +16,9 @@ final class Messages
     }
 
     /**
-     * Queues one SMS: ['to' => '+251…', 'body' => '…'] plus optional template, variables, from,
-     * phone, sim, type, tags, metadata and send_at. 'from' is a named SIM (its label or number);
+     * Queues one SMS: ['to' => '+251…', 'body' => '…'] plus optional template, language, variables,
+     * from, phone, sim, type, tags, metadata and send_at. 'language' ('am', 'pt-BR') picks which of
+     * the template's texts goes out; without it, the one the recipient reads. 'from' is a named SIM (its label or number);
      * 'phone' sends from one phone only. Without either, from whichever phone is free. A random Idempotency-Key makes the SDK's own retries safe; pass
      * your own (an order id, say) to make your retries safe too.
      *
@@ -38,7 +39,8 @@ final class Messages
     /**
      * Queues a batch: ['messages' => [['to' => …, 'variables' => […]], …], 'body' => …].
      * Spread over the project's phones unless 'from' or 'phone' names one; 'rate' is each phone's own.
-     * Invalid or opted-out items come back in 'rejected'.
+     * With a 'template', every recipient gets its text in the language they read; a 'language' on the
+     * batch, or on one of its messages, says which instead. Invalid or opted-out items come back in 'rejected'.
      *
      * @param array<string, mixed> $params
      * @return array{batch_id: string, accepted: int, rejected: list<array{index: int, to: string, reason: string}>}

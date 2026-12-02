@@ -16,10 +16,11 @@ final class Otp
 
     /**
      * Texts a fresh code: ['to' => '+251…'] plus optional length, ttl, body (with {{code}}),
-     * template, language, from, phone and sim. Keep the returned 'id' for verify().
+     * template, language, from, phone, sim, when_offline ('wait' or 'reject') and max_wait.
+     * Keep the returned 'id' for verify(); 'phone_online' false means the SMS waits for a phone.
      *
      * @param array<string, mixed> $params
-     * @return array{id: string, to: string, expires_at: string, message_id: string}
+     * @return array{id: string, to: string, expires_at: string, message_id: string, phone_online: bool}
      */
     public function send(array $params): array
     {
